@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+</head>
+<body>
+    <h1>Password Generator</h1>
+    
+    <label>Length: <input type="number" id="length" value="12" min="4" max="32"></label>
+    <br><br>
+    <label><input type="checkbox" id="numbers" checked> Include Numbers</label>
+    <br>
+    <label><input type="checkbox" id="symbols" checked> Include Symbols</label>
+    <br>
+    <label><input type="checkbox" id="uppercase" checked> Include Uppercase</label>
+    <br><br>
+    <button onclick="generatePassword()">Generate Password</button>
+    <br><br>
+    <p id="password"></p>
+    <button onclick="copyPassword()">Copy to Clipboard</button>
+
+    <script>
+        async function generatePassword() {
+            const length = document.getElementById('length').value
+            const numbers = document.getElementById('numbers').checked
+            const symbols = document.getElementById('symbols').checked
+            const uppercase = document.getElementById('uppercase').checked
+
+            const response = await fetch(`http://127.0.0.1:8000/generate-password?length=${length}&include_numbers=${numbers}&include_symbols=${symbols}&include_uppercase=${uppercase}`)
+            const data = await response.json()
+            document.getElementById('password').textContent = data.password
+        }
+
+        function copyPassword() {
+            const password = document.getElementById('password').textContent
+            navigator.clipboard.writeText(password)
+            alert('Password copied to clipboard!')
+        }
+    </script>
+</body>
+</html>

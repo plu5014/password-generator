@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: password-generator
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: password-generator
+  template:
+    metadata:
+      labels:
+        app: password-generator
+    spec:
+      containers:
+      - name: password-generator
+        image: plu5014/password-generator
+        ports:
+        - containerPort: 8000
+        
